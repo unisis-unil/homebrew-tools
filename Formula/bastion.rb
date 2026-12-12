@@ -3,12 +3,13 @@ class Bastion < Formula
 
   desc "UNISIS Bastion CLI - SSH tunnels to K3S services at Universite de Lausanne"
   homepage "https://github.com/unisis-unil/bastion-ansible"
-  url "ssh://git@github.com/unisis-unil/bastion-ansible.git", tag: "v0.28.0", revision: "c99a9c861868693268f71e3035419bb4d61e7857"
+  url "ssh://git@github.com/unisis-unil/bastion-ansible.git", tag: "v0.29.0", revision: "08544004f1a6e73e47a56b8d7aad303fd98efaea"
   license "MIT"
 
   depends_on "python@3.14"
   depends_on "autossh"
   depends_on "caddy"
+  depends_on "kubelogin"
   # Note: gcloud-cli is a cask (brew install --cask gcloud-cli)
   # and cannot be declared as a formula dependency.
 
@@ -58,6 +59,6 @@ class Bastion < Formula
   end
 
   test do
-    assert_match "0.28.0", shell_output("#{bin}/bastion --version")
+    assert_match "0.29.0", shell_output("#{bin}/bastion --version")
   end
 end
