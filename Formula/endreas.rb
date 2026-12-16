@@ -3,7 +3,7 @@ class Endreas < Formula
 
   desc "UNISIS ENDREAS CLI - containerized R dev environment on Kubernetes"
   homepage "https://github.com/unisis-unil/endreas-cli"
-  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.23.0", revision: "2f7eaa79db39b96eceddd2e90f4e80508eabe701"
+  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.24.0", revision: "51f6833e9058ec85c63df5125416b07566047526"
   license "MIT"
 
   depends_on "python@3.14"
@@ -104,6 +104,6 @@ class Endreas < Formula
   end
 
   test do
-    assert_match "0.23.0", shell_output("#{bin}/endreas --version")
+    assert_match "0.24.0", shell_output("#{bin}/endreas --version")
   end
 end
