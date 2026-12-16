@@ -3,7 +3,7 @@ class Endreas < Formula
 
   desc "UNISIS ENDREAS CLI - containerized R dev environment on Kubernetes"
   homepage "https://github.com/unisis-unil/endreas-cli"
-  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.22.0", revision: "2a9933cfa5942d061f1744be4d24094736340d45"
+  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.23.0", revision: "2f7eaa79db39b96eceddd2e90f4e80508eabe701"
   license "MIT"
 
   depends_on "python@3.14"
@@ -48,8 +48,8 @@ class Endreas < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "merge3" do
@@ -104,6 +104,6 @@ class Endreas < Formula
   end
 
   test do
-    assert_match "0.22.0", shell_output("#{bin}/endreas --version")
+    assert_match "0.23.0", shell_output("#{bin}/endreas --version")
   end
 end
