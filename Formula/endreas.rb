@@ -3,14 +3,20 @@ class Endreas < Formula
 
   desc "UNISIS ENDREAS CLI - containerized R dev environment on Kubernetes"
   homepage "https://github.com/unisis-unil/endreas-cli"
-  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.25.0", revision: "01903b0269ee4a293d40fb83488586da75ae9732"
+  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.25.1", revision: "42eca9f6291c28851d8a818910a442d71e3d791d"
   license "MIT"
 
   depends_on "python@3.14"
   depends_on "rust" => :build
-  # docker, kubectl, devspace are runtime dependencies but are not
-  # Homebrew formulae we want to force on every user (some prefer
-  # Docker Desktop as a cask). Documented in caveats instead.
+  # Runtime tools that endreas check requires and that exist as
+  # formulae. Docker Desktop and gcloud-cli are casks, which a
+  # formula cannot depend on: they stay in the caveats.
+  depends_on "argo"
+  depends_on "devspace"
+  depends_on "jj"
+  depends_on "kubelogin"
+  depends_on "kubernetes-cli"
+  depends_on "uv"
 
   resource "click" do
     url "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
@@ -86,9 +92,8 @@ class Endreas < Formula
 
   def caveats
     <<~EOS
-      Runtime tools (install separately):
-        brew install kubectl devspace jj
-        brew install --cask docker
+      Runtime tools that are casks (install separately):
+        brew install --cask docker-desktop gcloud-cli
 
       For UNISIS K3S access, also install:
         brew install unisis-unil/tools/bastion
@@ -104,6 +109,6 @@ class Endreas < Formula
   end
 
   test do
-    assert_match "0.25.0", shell_output("#{bin}/endreas --version")
+    assert_match "0.25.1", shell_output("#{bin}/endreas --version")
   end
 end
