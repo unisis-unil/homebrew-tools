@@ -3,7 +3,7 @@ class Bastion < Formula
 
   desc "UNISIS Bastion CLI - SSH tunnels to K3S services at Universite de Lausanne"
   homepage "https://github.com/unisis-unil/bastion-ansible"
-  url "ssh://git@github.com/unisis-unil/bastion-ansible.git", tag: "v0.40.0", revision: "7bf7b30fe58fb5ff6ef9d0d5390a967dccb57463"
+  url "ssh://git@github.com/unisis-unil/bastion-ansible.git", tag: "v0.41.0", revision: "69029441ff07c02f86dd78b525e00599bcdda688"
   license "MIT"
 
   depends_on "python@3.14"
@@ -59,6 +59,6 @@ class Bastion < Formula
   end
 
   test do
-    assert_match "0.40.0", shell_output("#{bin}/bastion --version")
+    assert_match "0.41.0", shell_output("#{bin}/bastion --version")
   end
 end
