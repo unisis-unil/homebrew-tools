@@ -3,7 +3,7 @@ class Endreas < Formula
 
   desc "UNISIS ENDREAS CLI - containerized R dev environment on Kubernetes"
   homepage "https://github.com/unisis-unil/endreas-cli"
-  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.27.0", revision: "0e6eeb4bf007ea601a89948e2e5cac446f581ced"
+  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.27.1", revision: "d1e9dc04820ad6ed9a19bdc16f8abb372805313e"
   license "MIT"
 
   depends_on "python@3.14"
@@ -88,6 +88,7 @@ class Endreas < Formula
     venv.pip_install resources
     venv.pip_install buildpath
     bin.install_symlink libexec/"bin/endreas"
+    bin.install_symlink libexec/"bin/docker-credential-endreas"
   end
 
   def caveats
@@ -109,6 +110,7 @@ class Endreas < Formula
   end
 
   test do
-    assert_match "0.27.0", shell_output("#{bin}/endreas --version")
+    assert_match "0.27.1", shell_output("#{bin}/endreas --version")
+    assert_match "not found", shell_output("echo ghcr.io | #{bin}/docker-credential-endreas get", 1)
   end
 end
