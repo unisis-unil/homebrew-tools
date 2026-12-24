@@ -3,7 +3,7 @@ class Bastion < Formula
 
   desc "UNISIS Bastion CLI - SSH tunnels to K3S services at Universite de Lausanne"
   homepage "https://github.com/unisis-unil/bastion-ansible"
-  url "ssh://git@github.com/unisis-unil/bastion-ansible.git", tag: "v0.42.1", revision: "91d802d8cf433a4f0408969a857031b82b91e2de"
+  url "ssh://git@github.com/unisis-unil/bastion-ansible.git", tag: "v0.43.0", revision: "7d45373431fd26b87676654dca5a616a3e65ce4f"
   license "MIT"
 
   depends_on "python@3.14"
@@ -34,8 +34,8 @@ class Bastion < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   def install
@@ -59,6 +59,6 @@ class Bastion < Formula
   end
 
   test do
-    assert_match "0.42.1", shell_output("#{bin}/bastion --version")
+    assert_match "0.43.0", shell_output("#{bin}/bastion --version")
   end
 end
