@@ -3,7 +3,7 @@ class Endreas < Formula
 
   desc "UNISIS ENDREAS CLI - containerized R dev environment on Kubernetes"
   homepage "https://github.com/unisis-unil/endreas-cli"
-  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.27.1", revision: "d1e9dc04820ad6ed9a19bdc16f8abb372805313e"
+  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.28.0", revision: "164ade675041d5dbc1c3bcf94d98dd78a7194f9d"
   license "MIT"
 
   depends_on "python@3.14"
@@ -74,13 +74,13 @@ class Endreas < Formula
   end
 
   resource "pygments" do
-    url "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
-    sha256 "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+    url "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz"
+    sha256 "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
   end
 
   resource "maturin" do
-    url "https://files.pythonhosted.org/packages/bd/71/eb078174335ff30bde1be2ad54fb6256db4b160eb3efa81163fa30f8c814/maturin-1.16.0.tar.gz"
-    sha256 "13e69ca12542999d8c5467131de72a49bb76e4c284b9a45c5783df7c0fcb3a8a"
+    url "https://files.pythonhosted.org/packages/dc/fa/f7a63339dad04bee8035a0bdbb9bbf51a5f133ddc8cbcb281ff85b98a24a/maturin-1.17.0.tar.gz"
+    sha256 "6e87a58a05273777d737c76bf2a49af8fb7cfb9520b86f65cefc1791aea01279"
   end
 
   def install
@@ -110,7 +110,7 @@ class Endreas < Formula
   end
 
   test do
-    assert_match "0.27.1", shell_output("#{bin}/endreas --version")
+    assert_match "0.28.0", shell_output("#{bin}/endreas --version")
     assert_match "not found", shell_output("echo ghcr.io | #{bin}/docker-credential-endreas get", 1)
   end
 end
