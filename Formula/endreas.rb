@@ -3,7 +3,7 @@ class Endreas < Formula
 
   desc "UNISIS ENDREAS CLI - containerized R dev environment on Kubernetes"
   homepage "https://github.com/unisis-unil/endreas-cli"
-  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.29.0", revision: "1edcb874cda87daba768b83955b5dfb22ec8a5a0"
+  url "ssh://git@github.com/unisis-unil/endreas-cli.git", tag: "v0.30.0", revision: "f2811f6f9d632c7a00558ca4189c122487a3a7b9"
   license "MIT"
 
   depends_on "python@3.14"
@@ -79,8 +79,8 @@ class Endreas < Formula
   end
 
   resource "maturin" do
-    url "https://files.pythonhosted.org/packages/dc/fa/f7a63339dad04bee8035a0bdbb9bbf51a5f133ddc8cbcb281ff85b98a24a/maturin-1.17.0.tar.gz"
-    sha256 "6e87a58a05273777d737c76bf2a49af8fb7cfb9520b86f65cefc1791aea01279"
+    url "https://files.pythonhosted.org/packages/89/17/39cd6bba018da98310eae72f30312d867c72b2aabe73a11fc6fccb1e6a9a/maturin-1.17.1.tar.gz"
+    sha256 "329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51"
   end
 
   def install
@@ -110,7 +110,7 @@ class Endreas < Formula
   end
 
   test do
-    assert_match "0.29.0", shell_output("#{bin}/endreas --version")
+    assert_match "0.30.0", shell_output("#{bin}/endreas --version")
     assert_match "not found", shell_output("echo ghcr.io | #{bin}/docker-credential-endreas get", 1)
   end
 end
